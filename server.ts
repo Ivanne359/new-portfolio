@@ -209,16 +209,36 @@ async function createServer() {
         ? Number(totalMatch[1].replace(/,/g, ''))
         : 0;
 
-      const cellMap = new Map<string, number>();
-      for (const match of contribHtml.matchAll(
-        /data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"/g
+      const tooltipCounts = new Map<string, number>();
+      for (const ttMatch of contribHtml.matchAll(
+        /<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>([\s\S]*?)<\/tool-tip>/gi
       )) {
-        cellMap.set(match[1], Number(match[2]));
+        const targetId = ttMatch[1];
+        const text = ttMatch[2].trim();
+        const countMatch = text.match(/^([\d,]+)\s+contributions?\b/i);
+        tooltipCounts.set(targetId, countMatch ? Number(countMatch[1].replace(/,/g, '')) : 0);
+      }
+
+      const cellMap = new Map<string, { level: number; count: number }>();
+      for (const tdMatch of contribHtml.matchAll(
+        /<td\b([^>]*\bdata-date="\d{4}-\d{2}-\d{2}"[^>]*)>/gi
+      )) {
+        const attrs = tdMatch[1];
+        const dateMatch = attrs.match(/\bdata-date="(\d{4}-\d{2}-\d{2})"/i);
+        const levelMatch = attrs.match(/\bdata-level="(\d)"/i);
+        const idMatch = attrs.match(/\bid="([^"]+)"/i);
+        if (!dateMatch || !levelMatch) continue;
+
+        const date = dateMatch[1];
+        const level = Number(levelMatch[1]);
+        const parsedCount = idMatch ? tooltipCounts.get(idMatch[1]) : undefined;
+        const count = typeof parsedCount === 'number' ? parsedCount : level > 0 ? level : 0;
+        cellMap.set(date, { level, count });
       }
 
       const contributions = Array.from(cellMap.entries())
         .sort(([a], [b]) => a.localeCompare(b))
-        .map(([date, level]) => ({ date, level }));
+        .map(([date, { level, count }]) => ({ date, level, count }));
 
       const langCounts = new Map<string, number>();
       for (const repo of reposJson) {

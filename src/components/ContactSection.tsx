@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -259,10 +260,10 @@ export function ContactSection() {
                         <SocialIcon id={item.id} />
                         <span>{item.label}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5A5A52] dark:text-[#A3A39C]">
-                        <span>{item.handle}</span>
+                      <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs text-[#5A5A52] dark:text-[#A3A39C]">
+                        <span className="truncate">{item.handle}</span>
                         <ArrowUpRight
-                          className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                           aria-hidden="true"
                         />
                       </span>
@@ -274,7 +275,7 @@ export function ContactSection() {
           </div>
 
           {/* Right Column: Contact Form Card */}
-          <div className="rounded-2xl border border-[#111111]/15 bg-[#FAF8F3] p-6 sm:p-8 lg:col-span-7 dark:border-white/15 dark:bg-[#131311]">
+          <div className="rounded-2xl border border-[#111111]/15 bg-[#FAF8F3] p-5 sm:p-8 lg:col-span-7 dark:border-white/15 dark:bg-[#131311]">
 
             {errorMsg && (
               <div
@@ -286,8 +287,18 @@ export function ContactSection() {
               </div>
             )}
 
-            {stage === 'compose' && (
-              <form onSubmit={handleRequestVerification} noValidate className="space-y-5">
+            <AnimatePresence mode="wait">
+              {stage === 'compose' && (
+                <motion.form
+                  key="stage-compose"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  onSubmit={handleRequestVerification}
+                  noValidate
+                  className="space-y-5"
+                >
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -382,18 +393,29 @@ export function ContactSection() {
                   />
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-6 py-3 text-sm font-bold text-[#F5F2EB] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#242422] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#C8FA19] dark:text-[#111111] dark:hover:bg-[#d7ff47]"
+                  whileHover={{ y: -1.5 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#111111] px-6 py-3 text-sm font-bold text-[#F5F2EB] transition-colors hover:bg-[#242422] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#C8FA19] dark:text-[#111111] dark:hover:bg-[#d7ff47]"
                 >
                   {loading ? 'Sending Verification Code...' : 'Continue & Verify Email'}
-                </button>
-              </form>
-            )}
+                </motion.button>
+              </motion.form>
+              )}
 
-            {stage === 'verify' && verification && (
-              <form onSubmit={handleVerifyAndSend} noValidate className="space-y-5">
+              {stage === 'verify' && verification && (
+                <motion.form
+                  key="stage-verify"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  onSubmit={handleVerifyAndSend}
+                  noValidate
+                  className="space-y-5"
+                >
                 <div className="rounded-xl border border-[#111111]/15 bg-white p-4 dark:border-white/15 dark:bg-[#0A0A0A]">
                   <p className="text-sm font-semibold text-[#111111] dark:text-[#F5F2EB]">
                     Enter the 6-digit verification code for{' '}
@@ -467,11 +489,18 @@ export function ContactSection() {
                 >
                   Edit email or message details
                 </button>
-              </form>
-            )}
+              </motion.form>
+              )}
 
-            {stage === 'submitted' && receipt && (
-              <div className="space-y-5 py-3">
+              {stage === 'submitted' && receipt && (
+                <motion.div
+                  key="stage-submitted"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="space-y-5 py-3"
+                >
                 <div className="flex items-start gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2ED55B] text-[#111111]">
                     <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
@@ -524,8 +553,9 @@ export function ContactSection() {
                 >
                   Send Another Inquiry
                 </button>
-              </div>
-            )}
+              </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>

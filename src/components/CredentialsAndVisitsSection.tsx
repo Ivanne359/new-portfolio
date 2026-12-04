@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Award, Building2, Maximize2, X } from 'lucide-react';
 import {
   CERTIFICATIONS,
@@ -14,7 +15,7 @@ function CertificatePreviewFrame({ cert }: { cert: CertificationItem }) {
       <OptimizedImage
         src={cert.image}
         alt={`${cert.title} certificate issued by ${cert.issuer}`}
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         fallbackTitle={cert.title}
         accentHex={cert.accentHex}
       />
@@ -22,7 +23,7 @@ function CertificatePreviewFrame({ cert }: { cert: CertificationItem }) {
   }
 
   return (
-    <div className="flex h-full w-full flex-col justify-between bg-[#0B0B0B] p-5 text-[#F5F2EB]">
+    <div className="flex h-full w-full flex-col justify-between bg-[#0B0B0B] p-5 text-[#F5F2EB] transition-transform duration-300 group-hover:scale-[1.015]">
       <div className="flex items-center justify-between gap-2">
         <span
           className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#111111]"
@@ -81,7 +82,7 @@ function CompanyLogoMark({
   return (
     <div
       aria-label={`${company} emblem`}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#111111]/15 font-display text-xs font-black tracking-tight text-[#111111] shadow-xs"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#111111]/15 font-display text-xs font-black tracking-tight shadow-xs transition-transform duration-200 group-hover:rotate-[-4deg] group-hover:scale-105"
       style={{ backgroundColor: accentHex, color: accentHex === '#294BFF' ? '#FFFFFF' : '#111111' }}
     >
       {mark}
@@ -124,10 +125,19 @@ export function CredentialsAndVisitsSection() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {CERTIFICATIONS.map((cert) => (
-              <article
+            {CERTIFICATIONS.map((cert, idx) => (
+              <motion.article
                 key={cert.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#111111]/12 bg-[#FAF8F3] transition-transform duration-150 hover:-translate-y-0.5 dark:border-white/12 dark:bg-[#131311]"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileHover={{ y: -4 }}
+                transition={{
+                  duration: 0.28,
+                  delay: idx * 0.05,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#111111]/12 bg-[#FAF8F3] dark:border-white/12 dark:bg-[#131311]"
               >
                 {/* Certificate Picture Frame */}
                 <button
@@ -137,7 +147,7 @@ export function CredentialsAndVisitsSection() {
                   className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#111111]/10 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:border-white/10 dark:focus-visible:outline-[#C8FA19]"
                 >
                   <CertificatePreviewFrame cert={cert} />
-                  <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
+                  <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white opacity-0 backdrop-blur-sm transition-all duration-150 group-hover:scale-105 group-hover:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </button>
@@ -152,17 +162,19 @@ export function CredentialsAndVisitsSection() {
                       {cert.issuer} · {cert.year}
                     </div>
                   </div>
-                  <a
+                  <motion.a
                     href={cert.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.96 }}
                     className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg border border-[#111111]/20 px-3 py-1.5 font-mono text-xs font-bold text-[#111111] transition-colors hover:bg-[#111111]/5 dark:border-white/20 dark:text-[#F5F2EB] dark:hover:bg-white/10"
                   >
                     <span>Verify</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                  </motion.a>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
@@ -189,10 +201,19 @@ export function CredentialsAndVisitsSection() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {INDUSTRY_VISITS.map((visit) => (
-              <article
+            {INDUSTRY_VISITS.map((visit, idx) => (
+              <motion.article
                 key={visit.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#111111]/12 bg-[#FAF8F3] dark:border-white/12 dark:bg-[#131311]"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileHover={{ y: -4 }}
+                transition={{
+                  duration: 0.28,
+                  delay: idx * 0.06,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#111111]/12 bg-[#FAF8F3] dark:border-white/12 dark:bg-[#131311]"
               >
                 {/* Company Visit Picture Frame */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#111111]/10 bg-[#0B0B0B] dark:border-white/10">
@@ -200,14 +221,14 @@ export function CredentialsAndVisitsSection() {
                     <OptimizedImage
                       src={visit.image}
                       alt={`${visit.company} visit photo`}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                       fallbackTitle={visit.company}
                       accentHex={visit.accentHex}
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-[#0F0F0E] p-5 text-center text-[#F5F2EB]">
                       <div
-                        className="flex h-12 w-12 items-center justify-center rounded-2xl"
+                        className="flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-110"
                         style={{
                           backgroundColor: visit.accentHex,
                           color: visit.accentHex === '#294BFF' ? '#FFFFFF' : '#111111',
@@ -247,39 +268,49 @@ export function CredentialsAndVisitsSection() {
                     </p>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Fullscreen Certificate Lightbox */}
-      {selectedCert && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedCert.title} certificate preview`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setSelectedCert(null)}
-        >
-          <div
-            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#0B0B0B] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+      {/* Fullscreen Certificate Lightbox with AnimatePresence */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedCert.title} certificate preview`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+            onClick={() => setSelectedCert(null)}
           >
-            <button
-              type="button"
-              onClick={() => setSelectedCert(null)}
-              aria-label="Close certificate preview"
-              className="absolute right-3.5 top-3.5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#111111] shadow-lg transition-transform hover:scale-105"
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#0B0B0B] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <div className="aspect-[16/10] w-full">
-              <CertificatePreviewFrame cert={selectedCert} />
-            </div>
-          </div>
-        </div>
-      )}
+              <button
+                type="button"
+                onClick={() => setSelectedCert(null)}
+                aria-label="Close certificate preview"
+                className="absolute right-3.5 top-3.5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#111111] shadow-lg transition-transform hover:scale-105"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <div className="aspect-[16/10] w-full">
+                <CertificatePreviewFrame cert={selectedCert} />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
