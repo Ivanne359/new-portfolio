@@ -1,6 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import {
-  AnimatePresence,
   MotionConfig,
   motion,
   useMotionValue,
@@ -79,7 +78,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         id="top"
-        className="min-h-screen bg-[#F5F2EB] text-[#111111] transition-colors duration-200 dark:bg-[#0A0A0A] dark:text-[#F5F2EB]"
+        className="min-h-screen bg-[#F5F2EB] text-[#111111] dark:bg-[#0A0A0A] dark:text-[#F5F2EB]"
       >
         {/* Keyboard Accessibility Skip Link */}
         <a
@@ -101,42 +100,25 @@ export default function App() {
                   {OWNER_PROFILE.role} · {OWNER_PROFILE.degree}
                 </div>
 
-                <motion.button
+                <button
                   type="button"
                   onClick={toggleTheme}
-                  whileTap={{ scale: 0.94 }}
                   aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                   title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#111111]/20 bg-white text-xs font-bold text-[#111111] whitespace-nowrap transition-colors hover:bg-[#111111]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] sm:h-auto sm:min-h-[38px] sm:w-auto sm:gap-2 sm:rounded-lg sm:px-3.5 sm:py-1.5 dark:border-white/20 dark:bg-[#161614] dark:text-[#F5F2EB] dark:hover:bg-white/10 dark:focus-visible:outline-[#C8FA19]"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#111111]/20 bg-white text-xs font-bold text-[#111111] whitespace-nowrap hover:bg-[#111111]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] sm:h-auto sm:min-h-[38px] sm:w-auto sm:gap-2 sm:rounded-lg sm:px-3.5 sm:py-1.5 dark:border-white/20 dark:bg-[#161614] dark:text-[#F5F2EB] dark:hover:bg-white/10 dark:focus-visible:outline-[#C8FA19]"
                 >
-                  <AnimatePresence mode="wait" initial={false}>
-                    {theme === 'dark' ? (
-                      <motion.span
-                        key="sun"
-                        initial={{ rotate: -45, opacity: 0 }}
-                        animate={{ rotate: 0, opacity: 1 }}
-                        exit={{ rotate: 45, opacity: 0 }}
-                        transition={{ duration: 0.16 }}
-                        className="inline-flex items-center gap-2"
-                      >
-                        <Sun className="h-4 w-4 text-[#C8FA19] sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                        <span className="hidden sm:inline">Light Mode</span>
-                      </motion.span>
-                    ) : (
-                      <motion.span
-                        key="moon"
-                        initial={{ rotate: 45, opacity: 0 }}
-                        animate={{ rotate: 0, opacity: 1 }}
-                        exit={{ rotate: -45, opacity: 0 }}
-                        transition={{ duration: 0.16 }}
-                        className="inline-flex items-center gap-2"
-                      >
-                        <Moon className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                        <span className="hidden sm:inline">Dark Mode</span>
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </motion.button>
+                  {theme === 'dark' ? (
+                    <>
+                      <Sun className="h-4 w-4 text-[#C8FA19] sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                      <span className="hidden sm:inline">Light Mode</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                      <span className="hidden sm:inline">Dark Mode</span>
+                    </>
+                  )}
+                </button>
               </div>
 
               {/* Split Hero Grid */}
