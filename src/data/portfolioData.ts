@@ -37,15 +37,21 @@ export interface CertificationItem {
   year: string;
   credentialId: string;
   verifyUrl: string;
+  accentHex: string;
+  image?: string;
 }
 
 export interface IndustryVisitItem {
   id: string;
   company: string;
+  companyMark: string;
+  accentHex: string;
   eventType: 'Company Visit' | 'Tech Seminar' | 'Industry Immersion';
   location: string;
   date: string;
   takeaway: string;
+  image?: string;
+  companyLogo?: string;
 }
 
 export interface SocialLinkItem {
@@ -238,6 +244,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: '2026',
     credentialId: 'GUX-2026-IT01',
     verifyUrl: 'https://linkedin.com/in/ivannetripoli',
+    accentHex: '#C8FA19',
   },
   {
     id: 'cert-responsive-web',
@@ -246,6 +253,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: '2025',
     credentialId: 'FCC-RWD-2025',
     verifyUrl: 'https://linkedin.com/in/ivannetripoli',
+    accentHex: '#D4BEFF',
   },
   {
     id: 'cert-fullstack-node',
@@ -254,6 +262,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: '2025',
     credentialId: 'BSIT-FS-2025',
     verifyUrl: 'https://linkedin.com/in/ivannetripoli',
+    accentHex: '#FF2A85',
   },
   {
     id: 'cert-php-mysql',
@@ -262,6 +271,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     year: '2024',
     credentialId: 'SQL-PHP-2024',
     verifyUrl: 'https://linkedin.com/in/ivannetripoli',
+    accentHex: '#FF6B1A',
   },
 ];
 
@@ -269,6 +279,8 @@ export const INDUSTRY_VISITS: IndustryVisitItem[] = [
   {
     id: 'visit-cloud-center',
     company: 'Enterprise Software & Cloud Center',
+    companyMark: 'ESC',
+    accentHex: '#C8FA19',
     eventType: 'Company Visit',
     location: 'IT Park, Cebu',
     date: '2026',
@@ -277,6 +289,8 @@ export const INDUSTRY_VISITS: IndustryVisitItem[] = [
   {
     id: 'visit-telecom-lab',
     company: 'Digital Innovation & Network Lab',
+    companyMark: 'DIN',
+    accentHex: '#294BFF',
     eventType: 'Industry Immersion',
     location: 'BGC, Taguig',
     date: '2025',
@@ -285,6 +299,8 @@ export const INDUSTRY_VISITS: IndustryVisitItem[] = [
   {
     id: 'visit-devcon-summit',
     company: 'Regional Web & UI/UX Summit',
+    companyMark: 'RWU',
+    accentHex: '#FF2A85',
     eventType: 'Tech Seminar',
     location: 'University Convention',
     date: '2025',

@@ -8,7 +8,6 @@ import {
   Mail,
   Palette,
   RefreshCw,
-  ShieldCheck,
   Twitter,
 } from 'lucide-react';
 import { OWNER_PROFILE, SOCIAL_LINKS, type SocialLinkItem } from '../data/portfolioData';
@@ -274,20 +273,8 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column: Verified Contact Form Card */}
+          {/* Right Column: Contact Form Card */}
           <div className="rounded-2xl border border-[#111111]/15 bg-[#FAF8F3] p-6 sm:p-8 lg:col-span-7 dark:border-white/15 dark:bg-[#131311]">
-            {/* Step Progress Indicator */}
-            <div className="mb-6 flex items-center justify-between border-b border-[#111111]/10 pb-4 font-mono text-xs dark:border-white/10">
-              <span className="inline-flex items-center gap-2 font-bold text-[#111111] dark:text-[#F5F2EB]">
-                <ShieldCheck className="h-4 w-4 text-[#16A34A] dark:text-[#2ED55B]" aria-hidden="true" />
-                <span>Email-Verified Inquiry</span>
-              </span>
-              <span className="text-[#5A5A52] tabular-nums dark:text-[#A3A39C]">
-                {stage === 'compose' && 'Step 1 of 2 · Compose'}
-                {stage === 'verify' && 'Step 2 of 2 · Verify Email'}
-                {stage === 'submitted' && 'Confirmed'}
-              </span>
-            </div>
 
             {errorMsg && (
               <div

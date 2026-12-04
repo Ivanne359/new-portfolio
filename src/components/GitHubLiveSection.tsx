@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowUpRight, GitFork, Github, RefreshCw, Star } from 'lucide-react';
-import { OWNER_PROFILE } from '../data/portfolioData';
+import { ArrowUpRight, GitFork, RefreshCw, Star } from 'lucide-react';
 
 interface GitHubContributionDay {
   date: string;
@@ -97,14 +96,14 @@ export function GitHubLiveSection() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs font-medium uppercase tracking-widest text-[#5A5A52] dark:text-[#A3A39C]">
-              Live GitHub
+              GitHub
             </p>
             <h2
               id="github-heading"
               className="mt-2 font-display text-3xl font-black tracking-tight text-[#111111] sm:text-4xl dark:text-[#F5F2EB]"
               style={{ textWrap: 'balance' }}
             >
-              Real-time contributions &amp; repositories
+              Contributions &amp; repositories
             </h2>
           </div>
 
@@ -119,19 +118,8 @@ export function GitHubLiveSection() {
                 className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
-              <span>{refreshing ? 'Syncing...' : 'Refresh Live'}</span>
+              <span>{refreshing ? 'Syncing...' : 'Refresh'}</span>
             </button>
-
-            <a
-              href={OWNER_PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#111111] px-4 py-2 text-xs font-bold text-[#F5F2EB] transition-colors hover:bg-[#242422] dark:bg-[#C8FA19] dark:text-[#111111] dark:hover:bg-[#d7ff47]"
-            >
-              <Github className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>@{OWNER_PROFILE.githubUsername}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
           </div>
         </div>
 
