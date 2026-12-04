@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ivanne Tripoli — Web Designer &amp; Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Ivanne Tripoli, a 22-year-old Web Designer & Developer pursuing BSIT. Specializing in React, Node.js, PHP, MySQL, and Figma UX design."
+    />
+    <meta
+      name="keywords"
+      content="Ivanne Tripoli, Web Designer, Web Developer, UX Portfolio, UI/UX Designer, React Developer, Node.js, PHP, MySQL, Figma, Adobe XD, BSIT"
+    />
+    <meta name="author" content="Ivanne Tripoli" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
+
+    <!-- OpenGraph Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ivanne Tripoli Portfolio" />
+    <meta property="og:title" content="Ivanne Tripoli — Web Designer & Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Portfolio of Ivanne Tripoli, a 22-year-old Web Designer & Developer pursuing BSIT. Specializing in React, Node.js, PHP, MySQL, and Figma UX design."
+    />
+    <meta property="og:image" content="/src/assets/images/project_kinetic_type_1796362760912.jpg" />
+
+    <!-- Twitter / X Social Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ivanne Tripoli — Web Designer & Developer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Ivanne Tripoli, a 22-year-old Web Designer & Developer pursuing BSIT. Specializing in React, Node.js, PHP, MySQL, and Figma UX design."
+    />
+    <meta name="twitter:image" content="/src/assets/images/project_kinetic_type_1796362760912.jpg" />
+
+    <!-- Fast Font Preconnect & Typography (Archivo Display + Plus Jakarta Sans + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Ivanne Tripoli",
+          "alternateName": "@ivannetripoli",
+          "jobTitle": "Web Designer & Developer",
+          "description": "22-year-old creative web and app developer pursuing a Bachelor of Science in Information Technology with strong foundations in software development, UI/UX design, and problem-solving.",
+          "email": "mailto:ivannetripoli123@gmail.com",
+          "knowsAbout": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React",
+            "PHP",
+            "Node.js",
+            "Express.js",
+            "MySQL",
+            "Figma",
+            "Adobe XD",
+            "Photoshop",
+            "Illustrator"
+          ],
+          "sameAs": [
+            "https://github.com/Ivanne359",
+            "https://linkedin.com/in/ivannetripoli",
+            "https://x.com/ivannetripoli"
+          ]
+        }
+      }
+    </script>
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio_theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F5F2EB] text-[#111111] dark:bg-[#0A0A0A] dark:text-[#F5F2EB] antialiased selection:bg-[#C8FA19] selection:text-[#111111]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
